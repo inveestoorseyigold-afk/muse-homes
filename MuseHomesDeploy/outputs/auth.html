@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ed">
+  <meta name="description" content="Sign in or create a Muse Homes account to find a home or list a property.">
+  <title>Sign in or create an account — Muse Homes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Unbounded:wght@500..800&display=swap" rel="stylesheet">
+  <link rel="icon" href="muse-homes-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="muse-homes-icon.png">
+  <meta property="og:image" content="muse-homes-og.jpg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="muse-tribe.css">
+</head>
+<body class="account-page">
+  <header class="account-header">
+    <a class="brand" href="index.html" aria-label="Muse Homes, home page"><img class="brand-mark-image" src="muse-homes-logo.png" alt="Muse Homes" width="720" height="333"></a>
+  </header>
+  <main class="account-layout">
+    <section class="account-form-panel" aria-labelledby="account-title">
+      <div class="account-topline"><a class="account-back" href="index.html"><span aria-hidden="true">←</span> Back to home</a></div>
+      <a class="brand account-mobile-brand" href="index.html" aria-label="Muse Homes, home page"><img class="brand-mark-image" src="muse-homes-logo.png" alt="Muse Homes" width="720" height="333"></a>
+      <span class="eyebrow">Your next chapter starts here</span>
+      <h1 id="account-title">Welcome to<br><span class="serif-accent">Muse Homes.</span></h1>
+      <p class="account-lede">No password needed. We’ll send you a code.</p>
+      <div class="account-tabs" role="tablist" aria-label="Account access">
+        <button class="account-tab active" type="button" role="tab" aria-selected="true" data-mode="signup">I’m new here</button>
+        <button class="account-tab" type="button" role="tab" aria-selected="false" data-mode="login">I have an account</button>
+      </div>
+      <ol class="mt-steps" id="account-steps" aria-label="Progress">
+        <li class="is-on" aria-current="step"><b>1</b><span id="account-step-one">Your details</span></li>
+        <li><b>2</b><span>Enter your code</span></li>
+      </ol>
+      <form class="account-form" id="account-form" novalidate>
+        <fieldset class="account-roles" id="account-role-wrap">
+          <legend>What would you like to do?</legend>
+          <label><input type="radio" name="role" value="tenant" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21H3z"/><path d="M9.5 21v-6h5v6"/></svg><strong>Find a home</strong><small>I want to rent</small></span></label>
+          <label><input type="radio" name="role" value="landlord"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l3 3M18 5l2 2"/></svg><strong>List a property</strong><small>I own a home</small></span></label>
+        </fieldset>
+        <label class="account-field" id="account-name-wrap">Your name<input name="name" autocomplete="name" autocapitalize="words" placeholder="e.g. Amara Okafor"></label>
+        <label class="account-field" id="account-contact-wrap">Phone number or email<input name="identity" type="text" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="0801 234 5678 or you@email.com" required></label>
+        <p class="account-code-note" id="account-code-note">We’ll send a one-time code to confirm it’s you. No password to remember.</p>
+        <label class="account-field account-otp-field" id="account-otp-wrap" hidden>6-digit code<input name="otp" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" placeholder="••••••"></label>
+        <div class="account-otp-actions" id="account-otp-actions" hidden><button type="button" class="text-button" id="account-resend" disabled>Resend code</button><button type="button" class="text-button" id="account-change-contact">Use a different number or email</button></div>
+        <button class="button button-gold account-submit" id="account-submit" type="submit"><span id="account-submit-label">Send my code</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></button>
+        <p class="account-status" id="account-status" role="status" aria-live="polite"></p>
+        <a class="account-dev-inbox-link" id="account-dev-inbox-link" href="dev-inbox.html" target="_blank" rel="noopener" hidden>Open local test inbox</a>
+        <p class="account-legal">By continuing, you agree to the Muse Homes <a href="terms.html">Terms of Service</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+      </form>
+      <section class="account-result" id="account-result" aria-live="polite" hidden><h2 id="account-result-title"></h2><p id="account-result-copy"></p><a class="button button-gold" href="index.html">Return to Muse Homes</a></section>
+      <p class="account-help">Need a hand? <a href="support.html">Visit the Help Centre</a></p>
+    </section>
+    <aside class="account-story" aria-label="Homes and places to live">
+      <div class="account-story-slides" aria-hidden="true">
+        <img class="account-story-photo is-active" src="home-ikoyi.jpg" alt="">
+        <img class="account-story-photo" src="home-lekki.jpg" alt="">
+        <img class="account-story-photo" src="home-bodija.jpg" alt="">
+      </div>
+      <div class="account-story-shade"></div>
+      <div class="account-story-copy"><span class="account-story-kicker">A better way home</span><h2>Find a place<br>that feels like <span>yours.</span></h2><p>Talk directly with owners. See the full rental terms. Move through each step with clarity.</p><div class="account-trust-points"><span><b>01</b> Owner checks</span><span><b>02</b> Clear rental terms</span><span><b>03</b> Protected handover</span></div></div>
+      <div class="account-story-controls" role="group" aria-label="Choose a home image">
+        <button type="button" class="account-slide-dot is-active" aria-label="Show interior home image" aria-pressed="true"></button>
+        <button type="button" class="account-slide-dot" aria-label="Show modern exterior image" aria-pressed="false"></button>
+        <button type="button" class="account-slide-dot" aria-label="Show garden home image" aria-pressed="false"></button>
+      </div>
+    </aside>
+  </main>
+  <script src="api-config.js"></script>
+  <script src="auth.js"></script>
+  <script src="muse-tribe.js" defer></script>
+</body>
+</html>

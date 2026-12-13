@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ed">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Local OTP inbox — Muse Homes</title>
+  <link rel="icon" href="muse-homes-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="muse-homes-icon.png">
+  <meta property="og:image" content="muse-homes-og.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="account-page otp-inbox-page">
+  <header class="account-header">
+    <a class="brand" href="index.html" aria-label="Muse Homes, home page"><img class="brand-mark-image" src="muse-homes-logo.png" alt="Muse Homes" width="720" height="333"></a>
+  </header>
+  <main class="otp-inbox-main">
+    <a class="account-back" href="auth.html?mode=signup">Back to account access</a>
+    <section class="otp-inbox-card" aria-labelledby="otp-inbox-title">
+      <span class="eyebrow">Development only</span>
+      <h1 id="otp-inbox-title">Your local code inbox</h1>
+      <p>Codes on this page stay on this computer and expire after five minutes. This inbox is disabled outside local development.</p>
+      <form id="otp-inbox-form" class="otp-inbox-form">
+        <label class="account-field">Test email address<input id="otp-inbox-contact" type="email" autocomplete="off" required placeholder="you@example.test"></label>
+        <button class="button button-gold" type="submit">Refresh inbox</button>
+      </form>
+      <p id="otp-inbox-status" class="account-status" role="status" aria-live="polite"></p>
+      <div id="otp-inbox-messages" class="otp-inbox-messages" aria-live="polite"></div>
+    </section>
+  </main>
+  <script src="api-config.js"></script>
+  <script src="dev-inbox.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ed">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="See the next step in setting up your Muse Homes account.">
+  <title>Identity check — Muse Homes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Unbounded:wght@500..800&display=swap" rel="stylesheet">
+  <link rel="icon" href="muse-homes-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="muse-homes-icon.png">
+  <meta property="og:image" content="muse-homes-og.jpg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="muse-tribe.css">
+</head>
+<body class="identity-page">
+  <header class="account-header">
+    <a class="brand" href="index.html" aria-label="Muse Homes, home page"><img class="brand-mark-image" src="muse-homes-logo.png" alt="Muse Homes" width="720" height="333"></a>
+  </header>
+  <main class="identity-layout">
+    <section class="identity-content" aria-labelledby="identity-title">
+      <a class="account-back" href="index.html">Back to Muse Homes</a>
+      <p class="eyebrow">Your account · Step 2 of 3</p>
+      <h1 id="identity-title">Your identity<br><span class="serif-accent">check.</span></h1>
+      <p class="identity-lede" id="identity-lede">Your email or phone is confirmed. We’ll guide you through the identity check before you use account features.</p>
+
+      <ol class="identity-steps" id="identity-steps" aria-label="Account setup steps">
+        <li data-step="contact"><span class="identity-step-number">01</span><span><strong>Contact confirmed</strong><small>Your one-time code was accepted.</small></span><span class="identity-step-state">Waiting</span></li>
+        <li data-step="identity"><span class="identity-step-number">02</span><span><strong>Identity check</strong><small>Review who checks your identity and why.</small></span><span class="identity-step-state">Waiting</span></li>
+        <li data-step="access"><span class="identity-step-number">03</span><span><strong>Account access</strong><small>Continue to your renter or owner workspace.</small></span><span class="identity-step-state">Waiting</span></li>
+      </ol>
+
+      <section class="identity-status-card" aria-live="polite">
+        <span class="identity-status-dot" aria-hidden="true"></span>
+        <div><h2 id="identity-status-title">Checking your account</h2><p id="identity-status-copy">We’re loading your current setup status.</p><a class="identity-followup" id="identity-followup" href="support.html" hidden>Contact support</a></div>
+      </section>
+
+      <div class="identity-privacy-note">
+        <h2>Know what you’re agreeing to.</h2>
+        <p>Before an identity check begins, we’ll explain who performs it, what information is used and why. Muse will not ask you to type your NIN or BVN into this page.</p>
+      </div>
+
+      <p class="identity-feedback" id="identity-feedback" role="status" aria-live="polite"></p>
+      <div class="identity-actions">
+        <a class="button button-gold" id="identity-primary" href="homes.html"><span id="identity-primary-label">Explore homes</span><svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        <button class="button button-outline" id="identity-retry" type="button" hidden>Check again</button>
+        <button class="button button-outline" id="identity-sign-out" type="button">Sign out</button>
+      </div>
+      <p class="identity-help">Need help? <a href="support.html">Visit the Help Centre</a> · <a href="privacy.html">How we use your information</a></p>
+    </section>
+
+    <aside class="identity-aside" aria-label="Why Muse checks identity">
+      <p class="identity-aside-kicker">A clearer way forward</p>
+      <h2>Know who’s involved.</h2>
+      <p>Identity checks help renters and property owners take the next steps with confidence. They don’t replace visiting a home, checking documents, or agreeing on written terms.</p>
+      <div class="identity-aside-rule"></div>
+      <p class="identity-aside-foot">A completed check is one step. Always view the home and agree on written terms before paying.</p>
+    </aside>
+  </main>
+  <script src="api-config.js"></script>
+  <script src="identity.js"></script>
+  <script src="muse-tribe.js" defer></script>
+</body>
+</html>

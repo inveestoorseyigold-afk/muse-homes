@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ed">
+  <meta name="description" content="Browse homes by location, home type and rent. Compare owner-listed homes and understand the costs before arranging a viewing.">
+  <title>Find a home — Muse Homes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=Unbounded:wght@500..800&display=swap" rel="stylesheet">
+  <link rel="icon" href="muse-homes-icon.png" type="image/png">
+  <link rel="apple-touch-icon" href="muse-homes-icon.png">
+  <meta property="og:image" content="muse-homes-og.jpg">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="muse-tribe.css">
+</head>
+<body class="homes-page">
+  <header class="header homes-header">
+    <a class="brand" href="index.html" aria-label="Muse Homes, home page"><img class="brand-mark-image" src="muse-homes-logo.png" alt="Muse Homes" width="720" height="333"></a>
+    <nav class="nav" aria-label="Main navigation"><a href="homes.html" aria-current="page">Find a home</a><a href="index.html#how">How it works</a><a href="index.html#owners">For owners</a><a class="mobile-only" href="auth.html?mode=login">Log in</a><a class="mobile-only" href="auth.html?mode=signup&role=landlord">List your property</a></nav>
+    <div class="header-actions"><a class="text-button" href="auth.html?mode=login">Log in</a><a class="button button-gold button-small" href="auth.html?mode=signup&role=landlord">List your property</a><button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  </header>
+
+  <main class="homes-main">
+    <section class="homes-intro">
+      <div><span class="eyebrow"><span class="live-dot"></span> Find a home directly from its owner</span><h1>Find a place<br>that feels <span class="serif-accent">like yours.</span></h1><p>Choose a location and budget. Compare rent and known costs before you arrange a viewing.</p></div>
+      <a class="homes-owner-link" href="auth.html?mode=signup&role=landlord">Own a rental home? <b>List your property <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></b></a>
+    </section>
+
+    <section class="homes-explorer" aria-label="Browse homes">
+      <form class="homes-filters" id="homes-filter-form">
+        <label><span>Location</span><select id="homes-location"><option value="">Anywhere in Nigeria</option><option value="Lagos">Lagos</option><option value="Abuja">Abuja</option><option value="Ibadan">Ibadan</option></select></label>
+        <label><span>Property type</span><select id="homes-type"><option value="">Any home</option><option value="Apartment">Apartment</option><option value="Detached house">Detached house</option><option value="Terrace">Terrace</option></select></label>
+        <label><span>Monthly rent budget</span><select id="homes-budget"><option value="">Any budget</option><option value="150000">Up to ₦150,000</option><option value="300000">Up to ₦300,000</option><option value="600000">Up to ₦600,000</option></select></label>
+        <button class="button button-dark" type="submit">Show homes</button>
+      </form>
+
+      <div class="explorer-heading"><div><h2>Homes in your search</h2><p>Compare location, rent and home details.</p></div><span id="homes-result-count" aria-live="polite">3 homes</span></div>
+      <div class="homes-layout">
+        <div class="homes-results" id="homes-results">
+          <button class="explorer-card is-selected" type="button" data-home="ikoyi" data-city="Lagos" data-type="Apartment" data-monthly="250000" aria-pressed="true">
+            <span class="explorer-card-image image-ikoyi"><span class="listing-status">Owner listing</span><span class="save-mark" aria-hidden="true">♡</span></span>
+            <span class="explorer-card-body"><span class="explorer-location">Lagos <i>·</i> Ikoyi</span><strong>Warm, light-filled terrace loft</strong><span class="explorer-meta">2 bedrooms <i>·</i> 2 bathrooms</span><span class="explorer-price"><b>₦3,000,000</b> / year <small>₦250,000 monthly equivalent</small></span></span>
+          </button>
+          <button class="explorer-card" type="button" data-home="lekki" data-city="Lagos" data-type="Detached house" data-monthly="420000" aria-pressed="false">
+            <span class="explorer-card-image image-lekki"><span class="listing-status">Owner listing</span><span class="save-mark" aria-hidden="true">♡</span></span>
+            <span class="explorer-card-body"><span class="explorer-location">Lagos <i>·</i> Lekki</span><strong>Contemporary 3 bedroom duplex</strong><span class="explorer-meta">3 bedrooms <i>·</i> 3 bathrooms</span><span class="explorer-price"><b>₦5,040,000</b> / year <small>₦420,000 monthly equivalent</small></span></span>
+          </button>
+          <button class="explorer-card" type="button" data-home="bodija" data-city="Ibadan" data-type="Terrace" data-monthly="150000" aria-pressed="false">
+            <span class="explorer-card-image image-bodija"><span class="listing-status">Owner listing</span><span class="save-mark" aria-hidden="true">♡</span></span>
+            <span class="explorer-card-body"><span class="explorer-location">Ibadan <i>·</i> Bodija</span><strong>Calm duplex with a garden</strong><span class="explorer-meta">2 bedrooms <i>·</i> 2 bathrooms</span><span class="explorer-price"><b>₦1,800,000</b> / year <small>₦150,000 monthly equivalent</small></span></span>
+          </button>
+          <div class="homes-empty" id="homes-empty" hidden>No homes match those filters. Try a wider search.</div>
+        </div>
+
+        <aside class="home-inspector" id="home-inspector" aria-live="polite" aria-label="Selected home details">
+          <div class="inspector-image image-ikoyi" id="inspector-image"><span class="inspector-image-label" id="inspector-location">Lagos · Ikoyi</span><button class="inspector-save" id="inspector-save" type="button" aria-label="Save this home">♡</button></div>
+          <div class="inspector-content"><span class="inspector-kicker">Home details</span><h2 id="inspector-title">Warm, light-filled terrace loft</h2><p class="inspector-specs" id="inspector-specs">2 bedrooms <i>·</i> 2 bathrooms</p>
+            <div class="cost-table"><h3>Rent and fees</h3><div><span>Annual rent</span><b id="cost-rent">₦3,000,000</b></div><div><span>Platform fee <small>(2.5% of annual rent)</small></span><b id="cost-fee">₦75,000</b></div><div class="cost-total"><span>Rent + platform fee</span><b id="cost-total">₦3,075,000</b></div><p>Any deposit, inspection fee and other charges will be shown separately before you commit.</p></div>
+            <div class="inspector-actions"><a class="button button-gold" href="auth.html?mode=signup">Arrange a viewing <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a><a class="inspector-secondary" href="index.html#trust">How home checks work</a></div>
+          </div>
+        </aside>
+      </div>
+      <p class="explorer-footnote">Rent and property details are entered by the owner and reviewed as part of the listing process. Confirm the home, terms and authority to let before payment.</p>
+    </section>
+  </main>
+
+  <footer class="footer homes-footer"><div class="footer-main"><div class="footer-brand-block"><a class="brand" href="index.html" aria-label="Muse Homes, home page"><img class="brand-mark-image" src="muse-homes-logo.png" alt="Muse Homes" width="720" height="333"></a><p>A direct way for renters and owners to find each other.</p><small>By Muse Tribe</small></div><div class="footer-column"><h3>Find a home</h3><a href="homes.html">Browse homes</a><a href="index.html#how">How it works</a><a href="index.html#trust">Costs and checks</a></div><div class="footer-column"><h3>For property owners</h3><a href="index.html#owners">Why list with Muse</a><a href="auth.html?mode=signup&role=landlord">List your property</a></div><div class="footer-column"><h3>Help &amp; information</h3><a href="support.html">Help Centre</a><a href="index.html#questions">Common questions</a><a href="auth.html?mode=login">Log in</a><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a></div></div><div class="footer-bottom"><span>© 2026 Muse Homes · A Muse Tribe product</span><p>Direct rentals, clear terms and considered next steps.</p></div></footer>
+  <script src="homes.js"></script>
+  <script src="muse-tribe.js" defer></script>
+</body>
+</html>
